@@ -1,0 +1,96 @@
+<section class="meet-our-team py-5 py-lg-11 py-xl-12">
+  <div class="container">
+    <div class="d-flex flex-column gap-5 gap-xl-11">
+
+      <!-- Top text (you can rename later) -->
+      <div class="row gap-7 gap-xl-0">
+        <div class="col-xl-4 col-xxl-4">
+          <div class="d-flex align-items-center gap-7 py-2">
+            <span
+              class="round-36 flex-shrink-0 text-dark rounded-circle bg-primary hstack justify-content-center fw-medium">
+              ❀
+            </span>
+            <hr class="border-line bg-white">
+            <span class="badge text-bg-dark">Catalog</span>
+          </div>
+        </div>
+        <div class="col-xl-8 col-xxl-7">
+          <div class="row">
+            <div class="col-xxl-8">
+              <div class="d-flex flex-column gap-3">
+                <h2 class="mb-0">Browse our flowers</h2>
+                <p class="fs-5 mb-0 text-opacity-70">
+                  Use search and filters to explore EverBloom bouquets, arrangements, and plants.
+                </p>
+                <div class="mt-2">
+                  <span class="badge bg-light text-white">{{ flowers.length }} Flowers </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter row -->
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search flowers..."
+            [(ngModel)]="searchTerm" />
+        </div>
+        <div class="col-md-3">
+          <select
+            class="form-select"
+            [(ngModel)]="selectedCategory">
+            <option value="all">All categories</option>
+            <option value="bouquet">Bouquets</option>
+            <option value="arrangement">Arrangements</option>
+            <option value="plant">Plants</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="row">
+        <div
+          class="col-md-6 col-xl-3 mb-7 mb-xl-0"
+          *ngFor="let flower of filteredFlowers">
+          <div class="meet-team d-flex flex-column gap-4">
+
+            <!-- Image placeholder (Django later) -->
+            <div class="meet-team-img position-relative overflow-hidden">
+              <div class="bg-light rounded-4 w-100 min-vh-30 d-flex align-items-center justify-content-center">
+                <img *ngIf="flower.image_url; else placeholder" [src]="flower.image_url" alt="{{flower.name}}" class="img-fluid rounded-4" />
+                <ng-template #placeholder>
+                  <p class="mb-0 text-muted">No image</p>
+                </ng-template>
+              </div>
+            </div>
+
+            <!-- Text details -->
+            <div class="meet-team-details">
+              <h4 class="mb-1">{{ flower.name }}</h4>
+              <p class="mb-1 text-opacity-75">{{ flower.shortDescription }}</p>
+              <p class="fw-bold text-primary mb-3">${{ flower.price }}</p>
+
+              <a
+                [routerLink]="['/flower', flower.id]"
+                class="btn btn-dark btn-sm">
+                View Details
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- No results message -->
+      <div class="text-center text-muted" *ngIf="filteredFlowers.length === 0">
+        No flowers match your search.
+      </div>
+
+    </div>
+  </div>
+</section>

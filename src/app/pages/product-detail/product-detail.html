@@ -1,0 +1,51 @@
+<section class="py-7 mt-lg-9">
+  <div class="container">
+    <div class="row g-7">
+
+      <!-- Product Image Placeholder -->
+      <div class="col-lg-6">
+        <div class="bg-light rounded-4 w-100 min-vh-40 d-flex align-items-center justify-content-center">
+          <ng-container *ngIf="flower as f; else loading">
+            <img *ngIf="f.image_url; else noImage" [src]="f.image_url" alt="{{f.name}}" class="img-fluid rounded-4" />
+            <ng-template #noImage>
+              <p class="text-muted mb-0">No image</p>
+            </ng-template>
+          </ng-container>
+          <ng-template #loading>
+            <p class="text-muted mb-0">Loading...</p>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="col-lg-6 d-flex flex-column gap-4">
+
+        <ng-container *ngIf="flower as f; else loadingInfo">
+          <h2 class="mb-0">{{ f.name }}</h2>
+
+          <p class="fs-5 text-opacity-75">{{ f.description }}</p>
+
+          <p class="fs-3 fw-bold text-primary">${{ f.price }}</p>
+
+          <div>
+            <h5>Flower Type</h5>
+            <p class="mb-0">{{ f.flower_type }}</p>
+          </div>
+
+          <div *ngIf="f.care_info">
+            <h5>Care Information</h5>
+            <p class="mb-0">{{ f.care_info }}</p>
+          </div>
+
+          
+        </ng-container>
+
+        <ng-template #loadingInfo>
+          <p>Loading details...</p>
+        </ng-template>
+
+      </div>
+
+    </div>
+  </div>
+</section>

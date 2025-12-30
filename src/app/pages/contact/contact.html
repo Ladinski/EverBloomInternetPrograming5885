@@ -1,0 +1,99 @@
+ <!--  Banner Section -->
+    <section class="banner-section banner-inner-section position-relative overflow-hidden d-flex align-items-end"
+      style="background-image: url(assets/theme/images/backgrounds/bannercontact.png);">
+      <div class="container">
+        <div class="d-flex flex-column gap-4 pb-5 pb-xl-10 position-relative z-1">
+          <div class="row align-items-center">
+            <div class="col-xl-4">
+              <div class="d-flex align-items-center gap-4" data-aos="fade-up" data-aos-delay="100"
+                data-aos-duration="1000">
+                <img src="assets/theme/images/svgs/primary-leaf.svg" alt="" class="img-fluid animate-spin">
+                <p class="mb-0 text-white fs-5 text-opacity-70">Ready to <span class="text-primary">brighten someone’s day?</span> Get in touch — we’d love to hear from you.</p>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex align-items-end gap-3" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+            <h1 class="mb-0 fs-16 text-white lh-1">Contact</h1>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  Get in touch Section -->
+    <section class="get-in-touch py-5 py-lg-11 py-xl-12">
+      <div class="container">
+        <div class="d-flex flex-column gap-5 gap-xl-10">
+          <div class="row gap-7 gap-xl-0">
+            <div class="col-xl-4 col-xxl-4">
+              <div class="d-flex align-items-center gap-7 py-2" data-aos="fade-right" data-aos-delay="100"
+                data-aos-duration="1000">
+                <span
+                  class="round-36 flex-shrink-0 text-dark rounded-circle bg-primary hstack justify-content-center fw-medium">✿</span>
+                <hr class="border-line bg-white">
+                <span class="badge text-bg-dark">Contact us</span>
+              </div>
+            </div>
+            <div class="col-xl-8 col-xxl-7">
+              <div class="row">
+                <div class="col-xxl-8">
+                  <div class="d-flex flex-column gap-6" data-aos="fade-up" data-aos-delay="100"
+                    data-aos-duration="1000">
+                    <h2 class="mb-0">Get in touch</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row justify-content-between gap-7 gap-xl-0">
+            <div class="col-xl-3">
+              <p class="mb-0 fs-5" data-aos="fade-right" data-aos-delay="100" data-aos-duration="1000">Let’s create something beautiful together! Tell us what you’re looking for — we’re here to listen.</p>
+            </div>
+            <div class="col-xl-8">
+              <form class="d-flex flex-column gap-7" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+                <div *ngIf="submitSuccess" class="alert alert-success" role="alert">
+                  Thank you! Your message has been sent successfully.
+                </div>
+                <div *ngIf="submitError" class="alert alert-danger" role="alert">
+                  {{ submitError }}
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    class="form-control border-bottom border-dark"
+                    id="formGroupExampleInput"
+                    placeholder="Name"
+                    [(ngModel)]="name"
+                    name="name"
+                    required>
+                </div>
+                <div>
+                  <input
+                    type="email"
+                    class="form-control border-bottom border-dark"
+                    id="exampleInputEmail1"
+                    placeholder="Email"
+                    [(ngModel)]="email"
+                    name="email"
+                    required>
+                </div>
+                <div>
+                  <textarea
+                    class="form-control border-bottom border-dark"
+                    id="exampleFormControlTextarea1"
+                    placeholder="Tell us about your vision"
+                    [(ngModel)]="message"
+                    name="message"
+                    rows="3"
+                    required></textarea>
+                </div>
+                <button type="submit" class="btn w-100 justify-content-center" [disabled]="isSubmitting">
+                  <span class="btn-text">{{ isSubmitting ? 'Submitting...' : 'Submit message' }}</span>
+                  <span class="fs-8 text-dark">↗</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
