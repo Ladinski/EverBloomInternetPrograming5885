@@ -12,5 +12,6 @@ export const routes: Routes = [
   { path: 'flower/:id', component: ProductDetailComponent },
   { path: 'about', component: AboutComponent },
   { path: 'contact', component: ContactComponent },
-  { path: 'product-detail', component: ProductDetailComponent }
+  { path: 'product-detail', component: ProductDetailComponent },
+  { path: '**', redirectTo: '' }
 ];

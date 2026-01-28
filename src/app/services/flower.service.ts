@@ -4,6 +4,11 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
+export interface Category {
+  id: number;
+  name: string;
+}
+
 export interface Flower {
   id: number;
   name: string;
@@ -12,7 +17,7 @@ export interface Flower {
   description: string;
   care_info: string;
   flower_type: string;
-  category: any;
+  category: Category | null;
 }
 
 @Injectable({
@@ -38,7 +43,7 @@ export class FlowerService {
     return this.http.get<Flower[]>(`${this.baseUrl}/home-featured/`);
   }
 
-  getCategories(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/categories/`);
+  getCategories(): Observable<Category[]> {
+    return this.http.get<Category[]>(`${this.baseUrl}/categories/`);
   }
 }
